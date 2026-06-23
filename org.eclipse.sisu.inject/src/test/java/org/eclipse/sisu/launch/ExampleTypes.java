@@ -44,7 +44,7 @@ class DefaultFoo implements Foo {}
 class TagImpl implements Tag {
     private final String value;
 
-    public TagImpl(final String value) {
+    TagImpl(final String value) {
         this.value = value;
     }
 

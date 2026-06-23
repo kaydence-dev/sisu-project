@@ -30,8 +30,6 @@ import org.eclipse.sisu.space.SpaceModule;
 import org.eclipse.sisu.space.URLClassSpace;
 import org.eclipse.sisu.wire.ParameterKeys;
 import org.eclipse.sisu.wire.WireModule;
-import org.junit.After;
-import org.junit.Before;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.testng.annotations.AfterMethod;
@@ -55,17 +53,15 @@ public abstract class InjectedTest implements Module {
     // Setup
     // ----------------------------------------------------------------------
 
-    @Before
-    @BeforeMethod
     @BeforeEach
-    public void setUp() throws Exception {
+    @BeforeMethod
+    protected void setUp() throws Exception {
         Guice.createInjector(new WireModule(new SetUpModule(), spaceModule()));
     }
 
-    @After
-    @AfterMethod
     @AfterEach
-    public void tearDown() throws Exception {
+    @AfterMethod
+    protected void tearDown() throws Exception {
         locator.clear();
     }
 

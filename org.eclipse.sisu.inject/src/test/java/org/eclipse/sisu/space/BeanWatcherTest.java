@@ -35,7 +35,7 @@ import org.eclipse.sisu.inject.MutableBeanLocator;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-public class BeanWatcherTest {
+class BeanWatcherTest {
     @Qualifier
     @Retention(RetentionPolicy.RUNTIME)
     public @interface Marked {
@@ -58,7 +58,7 @@ public class BeanWatcherTest {
     static class CItem extends SomeItem {
         static boolean initialized;
 
-        public CItem() {
+        CItem() {
             initialized = true;
         }
     }
@@ -138,7 +138,7 @@ public class BeanWatcherTest {
     private Injector injector;
 
     @BeforeEach
-    public void setUp() throws Exception {
+    protected void setUp() throws Exception {
         final ClassSpace space = new URLClassSpace(
                 getClass().getClassLoader(), new URL[] {getClass().getResource("")});
 
@@ -154,7 +154,7 @@ public class BeanWatcherTest {
     }
 
     @Test
-    public void testWatchers() {
+    protected void testWatchers() {
         assertTrue(CItem.initialized);
 
         assertEquals(4, namedItemWatcher.items.size());

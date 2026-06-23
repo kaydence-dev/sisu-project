@@ -10,12 +10,16 @@
  *******************************************************************************/
 package org.eclipse.sisu.plexus;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
+
 import java.util.Arrays;
 import java.util.HashSet;
-import junit.framework.TestCase;
 import org.codehaus.plexus.component.annotations.Component;
 
-public class ComponentAnnotationTest extends TestCase {
+public class ComponentAnnotationTest {
     interface A {}
 
     @Component(role = A.class)

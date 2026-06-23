@@ -10,6 +10,8 @@
  *******************************************************************************/
 package org.eclipse.sisu.launch;
 
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
 import com.google.inject.Binder;
 import javax.inject.Inject;
 

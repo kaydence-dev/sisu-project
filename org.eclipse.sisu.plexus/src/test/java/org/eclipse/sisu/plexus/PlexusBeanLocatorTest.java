@@ -10,6 +10,13 @@
  *******************************************************************************/
 package org.eclipse.sisu.plexus;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
+
 import com.google.inject.AbstractModule;
 import com.google.inject.Binder;
 import com.google.inject.Guice;
@@ -22,7 +29,6 @@ import com.google.inject.TypeLiteral;
 import com.google.inject.name.Names;
 import java.util.Iterator;
 import java.util.Map.Entry;
-import junit.framework.TestCase;
 import org.codehaus.plexus.classworlds.ClassWorld;
 import org.codehaus.plexus.classworlds.ClassWorldException;
 import org.codehaus.plexus.classworlds.realm.DuplicateRealmException;
@@ -33,7 +39,7 @@ import org.eclipse.sisu.inject.InjectorBindings;
 import org.eclipse.sisu.inject.MutableBeanLocator;
 import org.eclipse.sisu.inject.Sources;
 
-public class PlexusBeanLocatorTest extends TestCase {
+public class PlexusBeanLocatorTest {
     @ImplementedBy(BeanImpl.class)
     interface Bean {}
 
@@ -47,7 +53,6 @@ public class PlexusBeanLocatorTest extends TestCase {
 
     Injector child3;
 
-    @Override
     public void setUp() throws Exception {
         parent = Guice.createInjector(new AbstractModule() {
             @Override

@@ -6,9 +6,9 @@
  *******************************************************************************/
 package org.codehaus.plexus.component.configurator.converters.composite;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
 import java.util.HashMap;
@@ -17,21 +17,21 @@ import org.codehaus.plexus.component.configurator.ComponentConfigurationExceptio
 import org.codehaus.plexus.component.configurator.expression.ExpressionEvaluationException;
 import org.codehaus.plexus.component.configurator.expression.ExpressionEvaluator;
 import org.codehaus.plexus.configuration.xml.XmlPlexusConfiguration;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-public class MapConverterTest {
+class MapConverterTest {
     @Test
-    public void canConvertPositive() {
+    protected void canConvertPositive() {
         assertTrue(new MapConverter().canConvert(Map.class));
     }
 
     @Test
-    public void canConvertNegative() {
+    protected void canConvertNegative() {
         assertFalse(new MapConverter().canConvert(Object.class));
     }
 
     @Test
-    public void testConvert() throws ComponentConfigurationException {
+    protected void testConvert() throws ComponentConfigurationException {
         XmlPlexusConfiguration config = new XmlPlexusConfiguration("properties");
         config.addChild("key1", "value1");
         config.addChild("key2", "value2");

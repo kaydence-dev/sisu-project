@@ -10,6 +10,13 @@
  *******************************************************************************/
 package org.eclipse.sisu.plexus;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
+
 import com.google.inject.TypeLiteral;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Modifier;
@@ -21,7 +28,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import junit.framework.TestCase;
 import org.codehaus.plexus.component.annotations.Component;
 import org.codehaus.plexus.component.annotations.Requirement;
 import org.eclipse.sisu.bean.BeanProperty;
@@ -34,19 +40,19 @@ import org.objectweb.asm.ClassWriter;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
 
-public class PlexusXmlScannerTest extends TestCase {
+public class PlexusXmlScannerTest {
     static class NamedProperty implements BeanProperty<Object> {
         final String name;
 
         final TypeLiteral<Object> type;
 
-        public NamedProperty(final String name) {
+        NamedProperty(final String name) {
             this.name = name;
             type = TypeLiteral.get(Object.class);
         }
 
         @SuppressWarnings({"unchecked", "rawtypes"})
-        public NamedProperty(final String name, final TypeLiteral type) {
+        NamedProperty(final String name, final TypeLiteral type) {
             this.name = name;
             this.type = type;
         }

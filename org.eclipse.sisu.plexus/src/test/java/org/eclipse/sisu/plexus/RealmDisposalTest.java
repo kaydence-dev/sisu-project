@@ -10,24 +10,21 @@
  *******************************************************************************/
 package org.eclipse.sisu.plexus;
 
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
 import java.io.File;
-import junit.framework.TestCase;
 import org.codehaus.plexus.DefaultPlexusContainer;
 import org.codehaus.plexus.classworlds.realm.ClassRealm;
 
-public class RealmDisposalTest extends TestCase {
+public class RealmDisposalTest {
     private ClassLoader origCL;
 
-    @Override
     protected void setUp() throws Exception {
-        super.setUp();
         origCL = Thread.currentThread().getContextClassLoader();
     }
 
-    @Override
     protected void tearDown() throws Exception {
         Thread.currentThread().setContextClassLoader(origCL);
-        super.tearDown();
     }
 
     public void test441254_recreateChildRealm() throws Exception {

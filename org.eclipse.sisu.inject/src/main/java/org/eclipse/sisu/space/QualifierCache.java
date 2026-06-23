@@ -42,7 +42,7 @@ final class QualifierCache implements ClassVisitor {
     // Public methods
     // ----------------------------------------------------------------------
 
-    public QualifierCache(boolean isStrict) {
+    QualifierCache(boolean isStrict) {
         super();
         this.isStrict = isStrict;
     }

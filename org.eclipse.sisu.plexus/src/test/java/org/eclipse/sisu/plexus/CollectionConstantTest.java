@@ -10,6 +10,10 @@
  *******************************************************************************/
 package org.eclipse.sisu.plexus;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import com.google.inject.AbstractModule;
 import com.google.inject.Guice;
 import com.google.inject.name.Names;
@@ -22,10 +26,8 @@ import java.util.List;
 import java.util.Set;
 import javax.inject.Inject;
 import javax.inject.Named;
-import junit.framework.TestCase;
 
-public class CollectionConstantTest extends TestCase {
-    @Override
+public class CollectionConstantTest {
     protected void setUp() throws Exception {
         Guice.createInjector(new AbstractModule() {
                     private void bind(final String name, final String value) {

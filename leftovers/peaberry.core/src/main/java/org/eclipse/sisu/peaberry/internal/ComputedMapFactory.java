@@ -55,7 +55,7 @@ final class ComputedMapFactory {
     private static final long serialVersionUID = 1L;
     private transient final Function<K, V> function;
 
-    public ComputedMap(final ReferenceType keyType, final ReferenceType valType,
+    ComputedMap(final ReferenceType keyType, final ReferenceType valType,
         final int capacity, final Function<K, V> function) {
 
       // small concurrency level, as most threads just read

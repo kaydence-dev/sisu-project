@@ -6,10 +6,10 @@
  *******************************************************************************/
 package org.eclipse.sisu.plexus;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertThrows;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.File;
 import java.io.IOException;
@@ -40,24 +40,23 @@ import org.codehaus.plexus.component.configurator.expression.ExpressionEvaluator
 import org.codehaus.plexus.component.configurator.expression.TypeAwareExpressionEvaluator;
 import org.codehaus.plexus.configuration.DefaultPlexusConfiguration;
 import org.codehaus.plexus.configuration.PlexusConfiguration;
-import org.junit.Before;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
-public class BasicComponentConfiguratorTest {
-    @Rule
-    public TemporaryFolder tmpDirectory = new TemporaryFolder();
+class BasicComponentConfiguratorTest {
+    @TempDir
+    private File tmpDirectory;
 
     private ComponentConfigurator configurator;
 
-    @Before
-    public void setUp() {
+    @BeforeEach
+    protected void setUp() {
         configurator = new BasicComponentConfigurator();
     }
 
     @Test
-    public void testSimplePathOnDefaultFileSystem() throws ComponentConfigurationException {
+    protected void testSimplePathOnDefaultFileSystem() throws ComponentConfigurationException {
         PathTestComponent component = new PathTestComponent();
         Path absolutePath = Paths.get("").resolve("absolute").toAbsolutePath();
         configure(
@@ -71,15 +70,15 @@ public class BasicComponentConfiguratorTest {
                 "absoluteFile",
                 absolutePath.toString());
         // path must be converted to absolute one
-        assertEquals(tmpDirectory.getRoot().toPath().resolve("readme.txt"), component.path);
+        assertEquals(tmpDirectory.toPath().resolve("readme.txt"), component.path);
         assertEquals(FileSystems.getDefault(), component.path.getFileSystem());
         assertEquals(absolutePath, component.absolutePath);
-        assertEquals(new File(tmpDirectory.getRoot(), "readme.txt"), component.file);
+        assertEquals(new File(tmpDirectory, "readme.txt"), component.file);
         assertEquals(absolutePath.toFile(), component.absoluteFile);
     }
 
     @Test
-    public void testTypeWithoutConverterButConstructorAcceptingString()
+    protected void testTypeWithoutConverterButConstructorAcceptingString()
             throws ComponentConfigurationException, IOException {
         CustomTypeComponent component = new CustomTypeComponent();
         configure(component, "custom", "hello world");
@@ -87,7 +86,7 @@ public class BasicComponentConfiguratorTest {
     }
 
     @Test
-    public void testTypePassedToExpressionEvaluator() throws ComponentConfigurationException {
+    protected void testTypePassedToExpressionEvaluator() throws ComponentConfigurationException {
         CustomTypeComponent component = new CustomTypeComponent();
         ExpressionEvaluator evaluator = new TypeAwareExpressionEvaluator() {
             @Override
@@ -112,7 +111,7 @@ public class BasicComponentConfiguratorTest {
     }
 
     @Test
-    public void testTemporalConvertersWithoutMillisecondsAndOffset() throws ComponentConfigurationException {
+    protected void testTemporalConvertersWithoutMillisecondsAndOffset() throws ComponentConfigurationException {
         TemporalComponent component = new TemporalComponent();
         String dateString = "2023-01-02 03:04:05";
         configure(
@@ -142,7 +141,7 @@ public class BasicComponentConfiguratorTest {
     }
 
     @Test
-    public void testTemporalConvertersWithISO8601StringWithOffset() throws ComponentConfigurationException {
+    protected void testTemporalConvertersWithISO8601StringWithOffset() throws ComponentConfigurationException {
         TemporalComponent component = new TemporalComponent();
         String dateString = "2023-01-02T03:04:05.000000900+02:30";
         configure(
@@ -172,7 +171,7 @@ public class BasicComponentConfiguratorTest {
     }
 
     @Test
-    public void testTemporalConvertersWithInvalidString() {
+    protected void testTemporalConvertersWithInvalidString() {
         TemporalComponent component = new TemporalComponent();
         String dateString = "invalid";
         assertThrows(
@@ -196,7 +195,7 @@ public class BasicComponentConfiguratorTest {
     }
 
     @Test
-    public void testConfigureComplexBean() throws Exception {
+    protected void testConfigureComplexBean() throws Exception {
         ComplexBean complexBean = new ComplexBean();
 
         // configure( complexBean, "resources", "foo;bar" );
@@ -214,8 +213,8 @@ public class BasicComponentConfiguratorTest {
                 new ClassWorld("foo", Thread.currentThread().getContextClassLoader()).getClassRealm("foo"));
 
         assertEquals(complexBean.resources.size(), 2);
-        assertTrue(complexBean.resources.toString(), complexBean.resources.contains(Resource.newResource("foo")));
-        assertTrue(complexBean.resources.toString(), complexBean.resources.contains(Resource.newResource("bar")));
+        assertTrue(complexBean.resources.contains(Resource.newResource("foo")), complexBean.resources.toString());
+        assertTrue(complexBean.resources.contains(Resource.newResource("bar")), complexBean.resources.toString());
     }
 
     private void configure(Object component, String... keysAndValues) throws ComponentConfigurationException {
@@ -247,7 +246,7 @@ public class BasicComponentConfiguratorTest {
                 @Override
                 public File alignToBaseDirectory(File path) {
                     if (!path.isAbsolute()) {
-                        return new File(tmpDirectory.getRoot(), path.getPath());
+                        return new File(tmpDirectory, path.getPath());
                     } else {
                         return path;
                     }
@@ -326,7 +325,7 @@ public class BasicComponentConfiguratorTest {
         }
 
         static class BaseResource extends Resource {
-            public BaseResource(String path) {
+            BaseResource(String path) {
                 this.path = path;
             }
         }

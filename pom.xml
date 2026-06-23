@@ -261,12 +261,7 @@
         <artifactId>servlet-api</artifactId>
         <version>2.5</version>
       </dependency>
-      <dependency>
-        <groupId>junit</groupId>
-        <artifactId>junit</artifactId>
-        <!-- older version not supported by junit-vintage runner -->
-        <version>4.13.2</version>
-      </dependency>
+      <!-- junit-jupiter version managed by junit-bom import below -->
       <dependency>
         <groupId>org.testng</groupId>
         <artifactId>testng</artifactId>

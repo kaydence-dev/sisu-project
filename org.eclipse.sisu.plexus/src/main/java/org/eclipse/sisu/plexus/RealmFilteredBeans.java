@@ -75,7 +75,7 @@ final class RealmFilteredBeans<T> implements Iterable<BeanEntry<Named, T>> {
         // Constructors
         // ----------------------------------------------------------------------
 
-        public FilteredItr(final Set<String> realmNames) {
+        FilteredItr(final Set<String> realmNames) {
             this.realmNames = realmNames;
         }
 
