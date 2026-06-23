@@ -124,7 +124,7 @@
 
     <!-- Versions -->
     <mavenRuntimeVersion>3.3.1</mavenRuntimeVersion>
-    <mavenBuildVersion>3.9.14</mavenBuildVersion>
+    <mavenBuildVersion>3.9.16</mavenBuildVersion>
     <javaBuildVersion>17</javaBuildVersion>
     <mavenPluginToolsVersion>3.15.2</mavenPluginToolsVersion>
     <asmVersion>9.9.1</asmVersion>
