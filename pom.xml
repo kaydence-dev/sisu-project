@@ -134,7 +134,7 @@
     <argLine />
     <njordVersion>0.9.5</njordVersion>
     <!-- Spotless versions -->
-    <spotlessMavenPluginVersion>3.4.0</spotlessMavenPluginVersion>
+    <spotlessMavenPluginVersion>3.7.0</spotlessMavenPluginVersion>
     <spotlessPalantirJavaFormatVersion>2.86.0</spotlessPalantirJavaFormatVersion>
   </properties>
 
