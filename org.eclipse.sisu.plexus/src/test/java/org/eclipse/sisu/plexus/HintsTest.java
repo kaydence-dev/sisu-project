@@ -10,12 +10,17 @@
  *******************************************************************************/
 package org.eclipse.sisu.plexus;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import java.util.Arrays;
 import java.util.Collections;
-import junit.framework.TestCase;
 import org.codehaus.plexus.component.annotations.Requirement;
 
-public class HintsTest extends TestCase {
+public class HintsTest {
     public void testCanonicalHint() {
         assertEquals("default", Hints.canonicalHint(null));
         assertEquals("default", Hints.canonicalHint(""));
@@ -60,7 +65,7 @@ public class HintsTest extends TestCase {
     }
 
     private static <T> void assertArrayEquals(final T[] a, final T[] b) {
-        assertTrue("Expected: " + Arrays.toString(a) + "but was: " + Arrays.toString(b), Arrays.equals(a, b));
+        assertTrue(Arrays.equals(a, b), "Expected: " + Arrays.toString(a) + "but was: " + Arrays.toString(b));
     }
 
     @SuppressWarnings("deprecation")

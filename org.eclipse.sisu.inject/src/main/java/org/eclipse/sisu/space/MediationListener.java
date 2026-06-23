@@ -43,7 +43,7 @@ final class MediationListener extends AbstractMatcher<TypeLiteral<?>>
     // Constructors
     // ----------------------------------------------------------------------
 
-    public MediationListener(final Binder binder) {
+    MediationListener(final Binder binder) {
         mediation = new ArrayList<>();
         locator = binder.getProvider(BeanLocator.class);
     }

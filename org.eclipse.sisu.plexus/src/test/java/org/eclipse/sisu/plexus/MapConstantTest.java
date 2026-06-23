@@ -10,6 +10,9 @@
  *******************************************************************************/
 package org.eclipse.sisu.plexus;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import com.google.inject.AbstractModule;
 import com.google.inject.Guice;
 import com.google.inject.name.Names;
@@ -20,10 +23,8 @@ import java.util.Map;
 import java.util.Properties;
 import javax.inject.Inject;
 import javax.inject.Named;
-import junit.framework.TestCase;
 
-public class MapConstantTest extends TestCase {
-    @Override
+public class MapConstantTest {
     protected void setUp() throws Exception {
         Guice.createInjector(new AbstractModule() {
                     private void bind(final String name, final String value) {

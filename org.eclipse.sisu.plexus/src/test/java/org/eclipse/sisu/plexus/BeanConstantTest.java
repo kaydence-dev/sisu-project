@@ -10,6 +10,9 @@
  *******************************************************************************/
 package org.eclipse.sisu.plexus;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
+
 import com.google.inject.AbstractModule;
 import com.google.inject.ConfigurationException;
 import com.google.inject.Guice;
@@ -22,10 +25,8 @@ import java.net.URL;
 import java.util.Calendar;
 import java.util.Date;
 import javax.inject.Inject;
-import junit.framework.TestCase;
 
-public class BeanConstantTest extends TestCase {
-    @Override
+public class BeanConstantTest {
     protected void setUp() throws Exception {
         Guice.createInjector(new AbstractModule() {
                     private void bindBean(final String name, final String clazzName, final String content) {
@@ -75,7 +76,7 @@ public class BeanConstantTest extends TestCase {
     }
 
     static class BrokenDefaultConstructor {
-        public BrokenDefaultConstructor() {
+        BrokenDefaultConstructor() {
             throw new RuntimeException();
         }
     }
@@ -83,7 +84,7 @@ public class BeanConstantTest extends TestCase {
     static class MissingStringConstructor {}
 
     static class BrokenStringConstructor {
-        public BrokenStringConstructor(final String text) {
+        BrokenStringConstructor(final String text) {
             throw new RuntimeException(text);
         }
     }

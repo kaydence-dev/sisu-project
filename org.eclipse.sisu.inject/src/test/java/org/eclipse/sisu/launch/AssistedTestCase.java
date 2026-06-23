@@ -10,6 +10,9 @@
  *******************************************************************************/
 package org.eclipse.sisu.launch;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import com.google.inject.Binder;
 import com.google.inject.Key;
 import com.google.inject.assistedinject.Assisted;
@@ -35,7 +38,7 @@ public final class AssistedTestCase extends InjectedTestCase {
         final String host;
 
         @Inject
-        public AssistedFoo(@Assisted final int port, @Named("${host}") final String host) {
+        AssistedFoo(@Assisted final int port, @Named("${host}") final String host) {
             this.port = port;
             this.host = host;
         }

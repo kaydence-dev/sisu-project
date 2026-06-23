@@ -10,6 +10,9 @@
  *******************************************************************************/
 package org.eclipse.sisu.launch;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import com.google.inject.Binder;
 import com.google.inject.PrivateModule;
 import com.google.inject.name.Names;
@@ -28,7 +31,7 @@ public final class PrivateModuleTestCase extends InjectedTestCase {
         final int port;
 
         @Inject
-        public PrivateFoo(@Named("${host}") final String host, @Named("port") final int port) {
+        PrivateFoo(@Named("${host}") final String host, @Named("port") final int port) {
             this.host = host;
             this.port = port;
         }

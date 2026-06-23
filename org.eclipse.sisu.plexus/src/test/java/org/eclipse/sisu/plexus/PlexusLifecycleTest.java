@@ -10,17 +10,18 @@
  *******************************************************************************/
 package org.eclipse.sisu.plexus;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import com.google.inject.AbstractModule;
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
-import junit.framework.TestCase;
 import org.codehaus.plexus.ContainerConfiguration;
 import org.codehaus.plexus.DefaultContainerConfiguration;
 import org.codehaus.plexus.DefaultPlexusContainer;
 import org.codehaus.plexus.PlexusContainer;
 import org.codehaus.plexus.personality.plexus.lifecycle.phase.Startable;
 
-public class PlexusLifecycleTest extends TestCase {
+public class PlexusLifecycleTest {
     static class PlexusBean implements Startable {
         private final StringBuilder results = new StringBuilder();
 

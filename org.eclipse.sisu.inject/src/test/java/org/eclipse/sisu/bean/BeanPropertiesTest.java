@@ -75,7 +75,7 @@ class BeanPropertiesTest {
     }
 
     static class D {
-        public D() {}
+        D() {}
 
         private void setName(final String name) {}
     }

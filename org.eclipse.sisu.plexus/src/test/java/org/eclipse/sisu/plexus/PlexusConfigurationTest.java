@@ -12,6 +12,9 @@ package org.eclipse.sisu.plexus;
 
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonMap;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import com.google.inject.AbstractModule;
 import com.google.inject.Guice;
@@ -21,7 +24,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.inject.Inject;
-import junit.framework.TestCase;
 import org.codehaus.plexus.component.annotations.Component;
 import org.codehaus.plexus.component.annotations.Configuration;
 import org.codehaus.plexus.util.xml.Xpp3Dom;
@@ -29,7 +31,7 @@ import org.eclipse.sisu.bean.BeanManager;
 import org.eclipse.sisu.bean.BeanProperty;
 import org.eclipse.sisu.bean.PropertyBinding;
 
-public class PlexusConfigurationTest extends TestCase {
+public class PlexusConfigurationTest {
     @Inject
     ConfiguredComponent component;
 
@@ -66,7 +68,6 @@ public class PlexusConfigurationTest extends TestCase {
         }
     }
 
-    @Override
     protected void setUp() {
         Guice.createInjector(new AbstractModule() {
             @Override

@@ -23,7 +23,6 @@ import java.util.Iterator;
 import java.util.Map.Entry;
 import java.util.Properties;
 import javax.inject.Inject;
-import junit.framework.TestCase;
 import org.eclipse.sisu.inject.MutableBeanLocator;
 import org.eclipse.sisu.space.BeanScanning;
 import org.eclipse.sisu.space.ClassSpace;
@@ -37,7 +36,7 @@ import org.eclipse.sisu.wire.WireModule;
  * @deprecated Switch to JUnit4 or 5 with {@link InjectedTest}
  */
 @Deprecated
-public abstract class InjectedTestCase extends TestCase implements Module {
+public abstract class InjectedTestCase implements Module {
     // ----------------------------------------------------------------------
     // Implementation fields
     // ----------------------------------------------------------------------
@@ -51,12 +50,10 @@ public abstract class InjectedTestCase extends TestCase implements Module {
     // Setup
     // ----------------------------------------------------------------------
 
-    @Override
     protected void setUp() throws Exception {
         Guice.createInjector(new WireModule(new SetUpModule(), spaceModule()));
     }
 
-    @Override
     protected void tearDown() throws Exception {
         locator.clear();
     }

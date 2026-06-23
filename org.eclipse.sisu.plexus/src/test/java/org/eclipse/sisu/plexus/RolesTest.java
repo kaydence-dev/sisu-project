@@ -10,6 +10,10 @@
  *******************************************************************************/
 package org.eclipse.sisu.plexus;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.fail;
+
 import com.google.inject.Key;
 import com.google.inject.ProvisionException;
 import com.google.inject.TypeLiteral;
@@ -17,11 +21,10 @@ import com.google.inject.name.Names;
 import com.google.inject.util.Types;
 import java.util.List;
 import java.util.Map;
-import junit.framework.TestCase;
 import org.codehaus.plexus.component.annotations.Component;
 import org.codehaus.plexus.component.annotations.Requirement;
 
-public class RolesTest extends TestCase {
+public class RolesTest {
     private static final TypeLiteral<Object> OBJECT_LITERAL = TypeLiteral.get(Object.class);
 
     private static final TypeLiteral<String> STRING_LITERAL = TypeLiteral.get(String.class);

@@ -10,6 +10,12 @@
  *******************************************************************************/
 package org.eclipse.sisu.plexus;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.fail;
+
 import com.google.inject.AbstractModule;
 import com.google.inject.Binder;
 import com.google.inject.Guice;
@@ -29,27 +35,25 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import javax.inject.Inject;
-import junit.framework.TestCase;
 import org.codehaus.plexus.component.annotations.Component;
 import org.codehaus.plexus.component.annotations.Requirement;
 import org.eclipse.sisu.inject.DeferredClass;
 import org.eclipse.sisu.space.ClassSpace;
 import org.eclipse.sisu.space.URLClassSpace;
 
-public class PlexusRequirementTest extends TestCase {
+public class PlexusRequirementTest {
     @Inject
     Component1 component;
 
     @Inject
     Injector injector;
 
-    @Override
     protected void setUp() {
         Guice.createInjector(new AbstractModule() {
             @Override
             @SuppressWarnings("unchecked")
             protected void configure() {
-                final ClassSpace space = new URLClassSpace(TestCase.class.getClassLoader());
+                final ClassSpace space = new URLClassSpace(ClassLoader.getSystemClassLoader());
 
                 final DeferredClass<A> deferA = (DeferredClass<A>) space.deferLoadClass(BrokenAImpl.class.getName());
 
@@ -116,7 +120,7 @@ public class PlexusRequirementTest extends TestCase {
     static class ACImpl extends AImpl {}
 
     static class BrokenAImpl extends AImpl {
-        public BrokenAImpl(@SuppressWarnings("unused") final MissingClass missing) {}
+        BrokenAImpl(@SuppressWarnings("unused") final MissingClass missing) {}
     }
 
     @Component(role = Component1.class, instantiationStrategy = Strategies.PER_LOOKUP)
@@ -485,7 +489,7 @@ public class PlexusRequirementTest extends TestCase {
         urls.add(new File("target/dependency/plexus-component-annotations-1.2.1.jar")
                 .toURI()
                 .toURL());
-        Collections.addAll(urls, new URLClassSpace(getClass().getClassLoader()).getURLs());
+        Collections.addAll(urls, new URLClassSpace(ClassLoader.getSystemClassLoader()).getURLs());
 
         // check binding works with Plexus 1.2.1 annotations: @Requirement does not have optional setting
         final ClassLoader legacyLoader = new URLClassLoader(urls.toArray(new URL[urls.size()]), null) {
@@ -503,6 +507,6 @@ public class PlexusRequirementTest extends TestCase {
 
     @SuppressWarnings("unchecked")
     static <S, T extends S> DeferredClass<T> defer(final Class<S> clazz) {
-        return (DeferredClass<T>) new URLClassSpace(TestCase.class.getClassLoader()).deferLoadClass(clazz.getName());
+        return (DeferredClass<T>) new URLClassSpace(ClassLoader.getSystemClassLoader()).deferLoadClass(clazz.getName());
     }
 }

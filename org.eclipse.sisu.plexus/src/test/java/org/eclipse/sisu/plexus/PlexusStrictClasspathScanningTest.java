@@ -9,7 +9,9 @@
  *******************************************************************************/
 package org.eclipse.sisu.plexus;
 
-import static org.junit.Assert.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.google.inject.CreationException;
 import java.io.File;
@@ -26,7 +28,6 @@ import java.util.Comparator;
 import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
-import junit.framework.TestCase;
 import org.codehaus.plexus.DefaultContainerConfiguration;
 import org.codehaus.plexus.DefaultPlexusContainer;
 import org.codehaus.plexus.PlexusConstants;
@@ -41,7 +42,7 @@ import org.springframework.boot.test.context.FilteredClassLoader;
 /**
  * Tests the behaviour when classloading fails due to invalid class files in the classpath (both with strict and non-strict classpath scanning).
  */
-public class PlexusStrictClasspathScanningTest extends TestCase {
+public class PlexusStrictClasspathScanningTest {
 
     public void testStrictClasspathScanningWithValidClassFileForPlexusComponent()
             throws IOException, PlexusContainerException, ComponentLookupException {
@@ -195,7 +196,7 @@ public class PlexusStrictClasspathScanningTest extends TestCase {
     private final class TemporaryDirectoryClasspath implements AutoCloseable {
         private final Path tempDir;
 
-        public TemporaryDirectoryClasspath() throws IOException {
+        TemporaryDirectoryClasspath() throws IOException {
             tempDir = Files.createTempDirectory("plexus-classpath");
         }
 

@@ -30,7 +30,7 @@ class DeclaredMembersTest {
     }
 
     static class B implements A {
-        public B() {}
+        B() {}
 
         char b = 'b';
 
@@ -45,7 +45,7 @@ class DeclaredMembersTest {
     }
 
     static class D extends B implements C {
-        public D() {}
+        D() {}
 
         char d = 'd';
 

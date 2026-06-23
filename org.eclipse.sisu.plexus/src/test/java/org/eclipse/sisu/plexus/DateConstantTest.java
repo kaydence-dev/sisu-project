@@ -10,6 +10,9 @@
  *******************************************************************************/
 package org.eclipse.sisu.plexus;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
+
 import com.google.inject.AbstractModule;
 import com.google.inject.ConfigurationException;
 import com.google.inject.Guice;
@@ -21,10 +24,8 @@ import java.util.Date;
 import java.util.Locale;
 import javax.inject.Inject;
 import javax.inject.Named;
-import junit.framework.TestCase;
 
-public class DateConstantTest extends TestCase {
-    @Override
+public class DateConstantTest {
     protected void setUp() throws Exception {
         Guice.createInjector(new AbstractModule() {
                     private void bind(final String name, final String value) {
