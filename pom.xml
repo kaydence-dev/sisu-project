@@ -132,7 +132,7 @@
     <guiceVersion>4.2.3</guiceVersion>
     <!-- define empty, as jacoco is only conditionally executed (https://www.eclemma.org/jacoco/trunk/doc/prepare-agent-mojo.html) -->
     <argLine />
-    <njordVersion>0.9.5</njordVersion>
+    <njordVersion>0.9.8</njordVersion>
     <!-- Spotless versions -->
     <spotlessMavenPluginVersion>3.4.0</spotlessMavenPluginVersion>
     <spotlessPalantirJavaFormatVersion>2.86.0</spotlessPalantirJavaFormatVersion>
